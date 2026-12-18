@@ -821,7 +821,7 @@ namespace MabiChatSpeech
                     ;
             }
 
-            LoadCharaList(__SavePath + "\\CharacterNameList.txt");
+            LoadCharaList(Path.Combine(__SavePath, "CharacterNameList.txt"));
             Echa_update();
 
         }
@@ -1113,6 +1113,12 @@ namespace MabiChatSpeech
         }
         public static void SaveCharaList(string filePath)
         {
+            string? directory = Path.GetDirectoryName(Path.GetFullPath(filePath));
+            if (!string.IsNullOrEmpty(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
             using var writer = new StreamWriter(filePath, false, new UTF8Encoding(true));
 
             foreach (CharacterNameData character in CharaList)
@@ -1128,7 +1134,7 @@ namespace MabiChatSpeech
         /// <param name="e"></param>
         private void Main_FormClosed(object sender, FormClosedEventArgs e)
         {
-            SaveCharaList(__SavePath + "\\CharacterNameList.txt");
+            SaveCharaList(Path.Combine(__SavePath, "CharacterNameList.txt"));
             Properties.Settings.Default.Save();
             ChatLogSave(Txt_Chat);
             if (File.Exists(_tmpfname))

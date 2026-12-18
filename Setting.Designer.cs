@@ -95,6 +95,30 @@
             label8 = new System.Windows.Forms.Label();
             label7 = new System.Windows.Forms.Label();
             Nud_API_WDT = new System.Windows.Forms.NumericUpDown();
+            tabPage6 = new System.Windows.Forms.TabPage();
+            tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            label21 = new System.Windows.Forms.Label();
+            textBox1 = new System.Windows.Forms.TextBox();
+            Btn_Import_VoiceVox = new System.Windows.Forms.Button();
+            Btn_Export = new System.Windows.Forms.Button();
+            label22 = new System.Windows.Forms.Label();
+            label11 = new System.Windows.Forms.Label();
+            textBox2 = new System.Windows.Forms.TextBox();
+            Btn_Export_AivisSpeech = new System.Windows.Forms.Button();
+            Btn_Import_AivisSpeech = new System.Windows.Forms.Button();
+            label14 = new System.Windows.Forms.Label();
+            textBox3 = new System.Windows.Forms.TextBox();
+            Btn_CharaList_Write = new System.Windows.Forms.Button();
+            Btn_CharaList_Read = new System.Windows.Forms.Button();
+            label15 = new System.Windows.Forms.Label();
+            Btn_ShareSetting_Write = new System.Windows.Forms.Button();
+            Btn_ShareSetting_Read = new System.Windows.Forms.Button();
+            label27 = new System.Windows.Forms.Label();
+            Btn_ShareBatch_Write = new System.Windows.Forms.Button();
+            Btn_ShareBatch_Read = new System.Windows.Forms.Button();
+            label33 = new System.Windows.Forms.Label();
+            button1 = new System.Windows.Forms.Button();
+            Cmb_UrlFolder = new System.Windows.Forms.ComboBox();
             panel1 = new System.Windows.Forms.Panel();
             label4 = new System.Windows.Forms.Label();
             label3 = new System.Windows.Forms.Label();
@@ -109,6 +133,8 @@
             tabPage4.SuspendLayout();
             tabPage5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Nud_API_WDT).BeginInit();
+            tabPage6.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -672,6 +698,7 @@
             tabControl1.Controls.Add(tabPage3);
             tabControl1.Controls.Add(tabPage4);
             tabControl1.Controls.Add(tabPage5);
+            tabControl1.Controls.Add(tabPage6);
             tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             tabControl1.Location = new System.Drawing.Point(0, 0);
             tabControl1.Name = "tabControl1";
@@ -713,10 +740,10 @@
             tabPage2.Controls.Add(label6);
             tabPage2.Controls.Add(Cmb_SaveMode);
             tabPage2.Controls.Add(Txt_SavePath);
-            tabPage2.Location = new System.Drawing.Point(4, 24);
+            tabPage2.Location = new System.Drawing.Point(4, 39);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            tabPage2.Size = new System.Drawing.Size(751, 399);
+            tabPage2.Size = new System.Drawing.Size(751, 384);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "ログファイル";
             tabPage2.UseVisualStyleBackColor = true;
@@ -744,9 +771,9 @@
             tabPage3.Controls.Add(label9);
             tabPage3.Controls.Add(label19);
             tabPage3.Controls.Add(Chk_Echa);
-            tabPage3.Location = new System.Drawing.Point(4, 24);
+            tabPage3.Location = new System.Drawing.Point(4, 39);
             tabPage3.Name = "tabPage3";
-            tabPage3.Size = new System.Drawing.Size(751, 399);
+            tabPage3.Size = new System.Drawing.Size(751, 384);
             tabPage3.TabIndex = 2;
             tabPage3.Text = "チャット";
             tabPage3.UseVisualStyleBackColor = true;
@@ -782,9 +809,9 @@
             tabPage4.Controls.Add(Cmb_TTS1Name);
             tabPage4.Controls.Add(label17);
             tabPage4.Controls.Add(label18);
-            tabPage4.Location = new System.Drawing.Point(4, 24);
+            tabPage4.Location = new System.Drawing.Point(4, 39);
             tabPage4.Name = "tabPage4";
-            tabPage4.Size = new System.Drawing.Size(751, 399);
+            tabPage4.Size = new System.Drawing.Size(751, 384);
             tabPage4.TabIndex = 3;
             tabPage4.Text = "TTS音声";
             tabPage4.UseVisualStyleBackColor = true;
@@ -810,9 +837,9 @@
             tabPage5.Controls.Add(label23);
             tabPage5.Controls.Add(Chk_VoiceVox_Auto);
             tabPage5.Controls.Add(Txt_VoiceVox_exe);
-            tabPage5.Location = new System.Drawing.Point(4, 24);
+            tabPage5.Location = new System.Drawing.Point(4, 39);
             tabPage5.Name = "tabPage5";
-            tabPage5.Size = new System.Drawing.Size(751, 399);
+            tabPage5.Size = new System.Drawing.Size(751, 384);
             tabPage5.TabIndex = 4;
             tabPage5.Text = "VoiceVox-API";
             tabPage5.UseVisualStyleBackColor = true;
@@ -845,6 +872,299 @@
             Nud_API_WDT.Size = new System.Drawing.Size(85, 27);
             Nud_API_WDT.TabIndex = 67;
             Nud_API_WDT.Value = new decimal(new int[] { 3000, 0, 0, 0 });
+            // 
+            // tabPage6
+            // 
+            tabPage6.Controls.Add(tableLayoutPanel1);
+            tabPage6.Location = new System.Drawing.Point(4, 28);
+            tabPage6.Name = "tabPage6";
+            tabPage6.Padding = new System.Windows.Forms.Padding(3);
+            tabPage6.Size = new System.Drawing.Size(751, 395);
+            tabPage6.TabIndex = 5;
+            tabPage6.Text = "共有設定";
+            tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 4;
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
+            tableLayoutPanel1.Controls.Add(label21, 0, 1);
+            tableLayoutPanel1.Controls.Add(textBox1, 1, 1);
+            tableLayoutPanel1.Controls.Add(Btn_Import_VoiceVox, 3, 1);
+            tableLayoutPanel1.Controls.Add(Btn_Export, 2, 1);
+            tableLayoutPanel1.Controls.Add(label22, 0, 0);
+            tableLayoutPanel1.Controls.Add(label11, 0, 2);
+            tableLayoutPanel1.Controls.Add(textBox2, 1, 2);
+            tableLayoutPanel1.Controls.Add(Btn_Export_AivisSpeech, 2, 2);
+            tableLayoutPanel1.Controls.Add(Btn_Import_AivisSpeech, 3, 2);
+            tableLayoutPanel1.Controls.Add(label14, 0, 4);
+            tableLayoutPanel1.Controls.Add(textBox3, 1, 4);
+            tableLayoutPanel1.Controls.Add(Btn_CharaList_Write, 2, 4);
+            tableLayoutPanel1.Controls.Add(Btn_CharaList_Read, 3, 4);
+            tableLayoutPanel1.Controls.Add(label15, 0, 5);
+            tableLayoutPanel1.Controls.Add(Btn_ShareSetting_Write, 2, 5);
+            tableLayoutPanel1.Controls.Add(Btn_ShareSetting_Read, 3, 5);
+            tableLayoutPanel1.Controls.Add(label27, 0, 7);
+            tableLayoutPanel1.Controls.Add(Btn_ShareBatch_Write, 2, 7);
+            tableLayoutPanel1.Controls.Add(Btn_ShareBatch_Read, 3, 7);
+            tableLayoutPanel1.Controls.Add(label33, 0, 9);
+            tableLayoutPanel1.Controls.Add(button1, 3, 9);
+            tableLayoutPanel1.Controls.Add(Cmb_UrlFolder, 1, 9);
+            tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            tableLayoutPanel1.Location = new System.Drawing.Point(3, 3);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 13;
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 15F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 15F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            tableLayoutPanel1.Size = new System.Drawing.Size(745, 389);
+            tableLayoutPanel1.TabIndex = 13;
+            // 
+            // label21
+            // 
+            label21.AutoSize = true;
+            label21.Dock = System.Windows.Forms.DockStyle.Fill;
+            label21.Location = new System.Drawing.Point(3, 26);
+            label21.Name = "label21";
+            label21.Size = new System.Drawing.Size(124, 40);
+            label21.TabIndex = 4;
+            label21.Text = "VoiceVox";
+            label21.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // textBox1
+            // 
+            textBox1.Dock = System.Windows.Forms.DockStyle.Fill;
+            textBox1.Location = new System.Drawing.Point(133, 29);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new System.Drawing.Size(449, 27);
+            textBox1.TabIndex = 1;
+            // 
+            // Btn_Import_VoiceVox
+            // 
+            Btn_Import_VoiceVox.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_Import_VoiceVox.Location = new System.Drawing.Point(668, 29);
+            Btn_Import_VoiceVox.Name = "Btn_Import_VoiceVox";
+            Btn_Import_VoiceVox.Size = new System.Drawing.Size(74, 34);
+            Btn_Import_VoiceVox.TabIndex = 3;
+            Btn_Import_VoiceVox.Text = "読込み";
+            Btn_Import_VoiceVox.UseVisualStyleBackColor = true;
+            Btn_Import_VoiceVox.Click += Btn_Import_VoiceVox_Click;
+            // 
+            // Btn_Export
+            // 
+            Btn_Export.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_Export.Location = new System.Drawing.Point(588, 29);
+            Btn_Export.Name = "Btn_Export";
+            Btn_Export.Size = new System.Drawing.Size(74, 34);
+            Btn_Export.TabIndex = 2;
+            Btn_Export.Text = "書出し";
+            Btn_Export.UseVisualStyleBackColor = true;
+            Btn_Export.Click += Btn_Export_Click;
+            // 
+            // label22
+            // 
+            label22.AutoSize = true;
+            label22.Location = new System.Drawing.Point(3, 0);
+            label22.Name = "label22";
+            label22.Size = new System.Drawing.Size(108, 20);
+            label22.TabIndex = 11;
+            label22.Text = "読み方アクセント";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Dock = System.Windows.Forms.DockStyle.Fill;
+            label11.Location = new System.Drawing.Point(3, 66);
+            label11.Name = "label11";
+            label11.Size = new System.Drawing.Size(124, 40);
+            label11.TabIndex = 0;
+            label11.Text = "AivisSpeech";
+            label11.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // textBox2
+            // 
+            textBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            textBox2.Location = new System.Drawing.Point(133, 69);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new System.Drawing.Size(449, 27);
+            textBox2.TabIndex = 5;
+            textBox2.TextChanged += textBox2_TextChanged;
+            // 
+            // Btn_Export_AivisSpeech
+            // 
+            Btn_Export_AivisSpeech.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_Export_AivisSpeech.Location = new System.Drawing.Point(588, 69);
+            Btn_Export_AivisSpeech.Name = "Btn_Export_AivisSpeech";
+            Btn_Export_AivisSpeech.Size = new System.Drawing.Size(74, 34);
+            Btn_Export_AivisSpeech.TabIndex = 6;
+            Btn_Export_AivisSpeech.Text = "書出し";
+            Btn_Export_AivisSpeech.UseVisualStyleBackColor = true;
+            Btn_Export_AivisSpeech.Click += Btn_Export_AivisSpeech_Click;
+            // 
+            // Btn_Import_AivisSpeech
+            // 
+            Btn_Import_AivisSpeech.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_Import_AivisSpeech.Location = new System.Drawing.Point(668, 69);
+            Btn_Import_AivisSpeech.Name = "Btn_Import_AivisSpeech";
+            Btn_Import_AivisSpeech.Size = new System.Drawing.Size(74, 34);
+            Btn_Import_AivisSpeech.TabIndex = 7;
+            Btn_Import_AivisSpeech.Text = "読込み";
+            Btn_Import_AivisSpeech.UseVisualStyleBackColor = true;
+            Btn_Import_AivisSpeech.Click += Btn_Import_AivisSpeech_Click;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Dock = System.Windows.Forms.DockStyle.Fill;
+            label14.Location = new System.Drawing.Point(3, 121);
+            label14.Name = "label14";
+            label14.Size = new System.Drawing.Size(124, 40);
+            label14.TabIndex = 3;
+            label14.Text = "キャラリスト";
+            label14.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // textBox3
+            // 
+            textBox3.Dock = System.Windows.Forms.DockStyle.Fill;
+            textBox3.Location = new System.Drawing.Point(133, 124);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new System.Drawing.Size(449, 27);
+            textBox3.TabIndex = 0;
+            // 
+            // Btn_CharaList_Write
+            // 
+            Btn_CharaList_Write.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_CharaList_Write.Location = new System.Drawing.Point(588, 124);
+            Btn_CharaList_Write.Name = "Btn_CharaList_Write";
+            Btn_CharaList_Write.Size = new System.Drawing.Size(74, 34);
+            Btn_CharaList_Write.TabIndex = 1;
+            Btn_CharaList_Write.Text = "書出し";
+            Btn_CharaList_Write.UseVisualStyleBackColor = true;
+            Btn_CharaList_Write.Click += Btn_CharaList_Write_Click;
+            // 
+            // Btn_CharaList_Read
+            // 
+            Btn_CharaList_Read.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_CharaList_Read.Location = new System.Drawing.Point(668, 124);
+            Btn_CharaList_Read.Name = "Btn_CharaList_Read";
+            Btn_CharaList_Read.Size = new System.Drawing.Size(74, 34);
+            Btn_CharaList_Read.TabIndex = 2;
+            Btn_CharaList_Read.Text = "読込み";
+            Btn_CharaList_Read.UseVisualStyleBackColor = true;
+            Btn_CharaList_Read.Click += Btn_CharaList_Read_Click;
+            // 
+            // label15
+            // 
+            label15.AutoSize = true;
+            label15.Dock = System.Windows.Forms.DockStyle.Fill;
+            label15.Location = new System.Drawing.Point(3, 161);
+            label15.Name = "label15";
+            label15.Size = new System.Drawing.Size(124, 40);
+            label15.TabIndex = 8;
+            label15.Text = "共有設定";
+            label15.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // Btn_ShareSetting_Write
+            // 
+            Btn_ShareSetting_Write.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_ShareSetting_Write.Location = new System.Drawing.Point(588, 164);
+            Btn_ShareSetting_Write.Name = "Btn_ShareSetting_Write";
+            Btn_ShareSetting_Write.Size = new System.Drawing.Size(74, 34);
+            Btn_ShareSetting_Write.TabIndex = 0;
+            Btn_ShareSetting_Write.Text = "書出し";
+            Btn_ShareSetting_Write.UseVisualStyleBackColor = true;
+            Btn_ShareSetting_Write.Click += Btn_ShareSetting_Write_Click;
+            // 
+            // Btn_ShareSetting_Read
+            // 
+            Btn_ShareSetting_Read.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_ShareSetting_Read.Location = new System.Drawing.Point(668, 164);
+            Btn_ShareSetting_Read.Name = "Btn_ShareSetting_Read";
+            Btn_ShareSetting_Read.Size = new System.Drawing.Size(74, 34);
+            Btn_ShareSetting_Read.TabIndex = 1;
+            Btn_ShareSetting_Read.Text = "読込み";
+            Btn_ShareSetting_Read.UseVisualStyleBackColor = true;
+            Btn_ShareSetting_Read.Click += Btn_ShareSetting_Read_Click;
+            // 
+            // label27
+            // 
+            label27.AutoSize = true;
+            label27.Dock = System.Windows.Forms.DockStyle.Fill;
+            label27.Location = new System.Drawing.Point(3, 241);
+            label27.Name = "label27";
+            label27.Size = new System.Drawing.Size(124, 40);
+            label27.TabIndex = 10;
+            label27.Text = "一括設定";
+            label27.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // Btn_ShareBatch_Write
+            // 
+            Btn_ShareBatch_Write.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_ShareBatch_Write.Location = new System.Drawing.Point(588, 244);
+            Btn_ShareBatch_Write.Name = "Btn_ShareBatch_Write";
+            Btn_ShareBatch_Write.Size = new System.Drawing.Size(74, 34);
+            Btn_ShareBatch_Write.TabIndex = 2;
+            Btn_ShareBatch_Write.Text = "書出し";
+            Btn_ShareBatch_Write.UseVisualStyleBackColor = true;
+            Btn_ShareBatch_Write.Click += Btn_ShareBatch_Write_Click;
+            // 
+            // Btn_ShareBatch_Read
+            // 
+            Btn_ShareBatch_Read.Dock = System.Windows.Forms.DockStyle.Fill;
+            Btn_ShareBatch_Read.Location = new System.Drawing.Point(668, 244);
+            Btn_ShareBatch_Read.Name = "Btn_ShareBatch_Read";
+            Btn_ShareBatch_Read.Size = new System.Drawing.Size(74, 34);
+            Btn_ShareBatch_Read.TabIndex = 3;
+            Btn_ShareBatch_Read.Text = "読込み";
+            Btn_ShareBatch_Read.UseVisualStyleBackColor = true;
+            Btn_ShareBatch_Read.Click += Btn_ShareBatch_Read_Click;
+            // 
+            // label33
+            // 
+            label33.AutoSize = true;
+            label33.Dock = System.Windows.Forms.DockStyle.Fill;
+            label33.Location = new System.Drawing.Point(3, 296);
+            label33.Name = "label33";
+            label33.Size = new System.Drawing.Size(124, 40);
+            label33.TabIndex = 12;
+            label33.Text = "共有フォルダ";
+            label33.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // button1
+            // 
+            button1.Dock = System.Windows.Forms.DockStyle.Fill;
+            button1.Enabled = false;
+            button1.Location = new System.Drawing.Point(668, 299);
+            button1.Name = "button1";
+            button1.Size = new System.Drawing.Size(74, 34);
+            button1.TabIndex = 14;
+            button1.Text = "読込み";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // Cmb_UrlFolder
+            // 
+            tableLayoutPanel1.SetColumnSpan(Cmb_UrlFolder, 2);
+            Cmb_UrlFolder.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            Cmb_UrlFolder.Location = new System.Drawing.Point(133, 299);
+            Cmb_UrlFolder.Name = "Cmb_UrlFolder";
+            Cmb_UrlFolder.Size = new System.Drawing.Size(449, 27);
+            Cmb_UrlFolder.TabIndex = 15;
+            Cmb_UrlFolder.DropDown += Cmb_UrlFolder_DropDown;
+            Cmb_UrlFolder.SelectedIndexChanged += Cmb_UrlFolder_SelectedIndexChanged;
             // 
             // panel1
             // 
@@ -924,6 +1244,9 @@
             tabPage5.ResumeLayout(false);
             tabPage5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)Nud_API_WDT).EndInit();
+            tabPage6.ResumeLayout(false);
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
@@ -1002,5 +1325,29 @@
         private System.Windows.Forms.NumericUpDown Nud_API_WDT;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.TabPage tabPage6;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.Button Btn_Export;
+        private System.Windows.Forms.Button Btn_Import_VoiceVox;
+        private System.Windows.Forms.Button Btn_Export_AivisSpeech;
+        private System.Windows.Forms.Button Btn_Import_AivisSpeech;
+        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.Button Btn_CharaList_Read;
+        private System.Windows.Forms.Button Btn_CharaList_Write;
+        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Button Btn_ShareSetting_Write;
+        private System.Windows.Forms.Button Btn_ShareSetting_Read;
+        private System.Windows.Forms.Button Btn_ShareBatch_Write;
+        private System.Windows.Forms.Button Btn_ShareBatch_Read;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label label27;
+        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.Label label33;
+        private System.Windows.Forms.ComboBox Cmb_UrlFolder;
+        private System.Windows.Forms.Button button1;
     }
 }

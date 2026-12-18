@@ -300,6 +300,109 @@ namespace MabiChatSpeech
             Speakers = refreshedSpeakers.AsReadOnly();
         }
 
+        /// <summary>指定したエンジンのユーザー辞書を取得する。</summary>
+        public async Task<IReadOnlyDictionary<string, ChatVoiceUserDictionaryWord>>
+            GetUserDictionaryAsync(
+                ChatVoiceEngine engine,
+                CancellationToken cancellationToken = default)
+        {
+            string baseUrl = GetEngineBaseUrl(engine);
+            var words = await _httpClient.GetFromJsonAsync<
+                Dictionary<string, ChatVoiceUserDictionaryWord>>(
+                    $"{baseUrl}/user_dict", cancellationToken);
+            return words ?? new Dictionary<string, ChatVoiceUserDictionaryWord>();
+        }
+
+        /// <summary>別のユーザー辞書データを指定したエンジンにインポートする。</summary>
+        public async Task ImportUserDictionaryAsync(
+            ChatVoiceEngine engine,
+            IReadOnlyDictionary<string, ChatVoiceUserDictionaryWord> words,
+            bool overrideExisting = false,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(words);
+            string baseUrl = GetEngineBaseUrl(engine);
+            string url = $"{baseUrl}/import_user_dict?override={overrideExisting.ToString().ToLowerInvariant()}";
+            using HttpResponseMessage response = await _httpClient.PostAsJsonAsync(
+                url, words, cancellationToken);
+            if (!response.IsSuccessStatusCode)
+            {
+                string responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
+                throw new HttpRequestException(
+                    $"ユーザー辞書APIがエラーを返しました ({(int)response.StatusCode} {response.StatusCode}): {responseBody}",
+                    null,
+                    response.StatusCode);
+            }
+        }
+
+        /// <summary>指定したエンジンのユーザー辞書に単語を追加し、登録IDを返す。</summary>
+        public async Task<string> AddUserDictionaryWordAsync(
+            ChatVoiceEngine engine,
+            ChatVoiceUserDictionaryWord word,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(word);
+            string baseUrl = GetEngineBaseUrl(engine);
+            using var content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["surface"] = word.Surface,
+                ["pronunciation"] = word.Pronunciation,
+                ["accent_type"] = word.AccentType.ToString(),
+                ["word_type"] = word.WordType ?? "PROPER_NOUN",
+                ["priority"] = word.Priority.ToString()
+            });
+            using HttpResponseMessage response = await _httpClient.PostAsync(
+                $"{baseUrl}/user_dict_word", content, cancellationToken);
+            response.EnsureSuccessStatusCode();
+            string? id = await response.Content.ReadFromJsonAsync<string>(cancellationToken);
+            return id ?? throw new InvalidOperationException("辞書登録IDを取得できませんでした。");
+        }
+
+        /// <summary>指定したエンジンのユーザー辞書の単語を更新する。</summary>
+        public async Task UpdateUserDictionaryWordAsync(
+            ChatVoiceEngine engine,
+            string id,
+            ChatVoiceUserDictionaryWord word,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(id);
+            ArgumentNullException.ThrowIfNull(word);
+            string baseUrl = GetEngineBaseUrl(engine);
+            using var content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["surface"] = word.Surface,
+                ["pronunciation"] = word.Pronunciation,
+                ["accent_type"] = word.AccentType.ToString(),
+                ["word_type"] = word.WordType ?? "PROPER_NOUN",
+                ["priority"] = word.Priority.ToString()
+            });
+            using HttpResponseMessage response = await _httpClient.PutAsync(
+                $"{baseUrl}/user_dict_word/{Uri.EscapeDataString(id)}", content, cancellationToken);
+            response.EnsureSuccessStatusCode();
+        }
+
+        /// <summary>指定したエンジンのユーザー辞書から単語を削除する。</summary>
+        public async Task DeleteUserDictionaryWordAsync(
+            ChatVoiceEngine engine,
+            string id,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(id);
+            string baseUrl = GetEngineBaseUrl(engine);
+            using HttpResponseMessage response = await _httpClient.DeleteAsync(
+                $"{baseUrl}/user_dict_word/{Uri.EscapeDataString(id)}", cancellationToken);
+            response.EnsureSuccessStatusCode();
+        }
+
+        private string GetEngineBaseUrl(ChatVoiceEngine engine)
+        {
+            if (engine == ChatVoiceEngine.TTS)
+                throw new ArgumentOutOfRangeException(nameof(engine), "TTSはユーザー辞書に対応していません。");
+            string? baseUrl = Speakers.FirstOrDefault(speaker => speaker.Engine == engine)?.BaseUrl;
+            return baseUrl ?? throw new InvalidOperationException(
+                $"{engine}の話者が読み込まれていないため、API URLを特定できません。");
+        }
+
         private static async Task AddSpeakersAsync(
             HttpClient httpClient, string baseUrl, ChatVoiceEngine engine,
             List<ChatVoiceSpeaker> destination, CancellationToken cancellationToken)
@@ -1145,6 +1248,19 @@ namespace MabiChatSpeech
                     "ピッチは-0.15～0.15で指定してください。");
             }
         }
+    }
+
+    /// <summary>VOICEVOX互換のユーザー辞書単語。</summary>
+    public sealed record ChatVoiceUserDictionaryWord(
+        [property: JsonPropertyName("surface")] string Surface,
+        [property: JsonPropertyName("pronunciation")] string Pronunciation,
+        [property: JsonPropertyName("accent_type")] int AccentType,
+        [property: JsonPropertyName("word_type"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? WordType = null,
+        [property: JsonPropertyName("priority")] int Priority = 5)
+    {
+        // /user_dict のレスポンスに含まれるエンジン固有の品詞・形態素情報を保持する。
+        [JsonExtensionData]
+        public Dictionary<string, JsonElement>? AdditionalProperties { get; init; }
     }
 
     public enum ChatVoiceEngine
